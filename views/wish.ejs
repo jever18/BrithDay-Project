@@ -1,0 +1,221 @@
+<!DOCTYPE html>  
+<html lang="id">  
+<head>  
+    <meta charset="UTF-8">                                                                                  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Selamat Ulang Tahun, <%= wish.recipient %>! 🎂</title>  
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">  
+  
+    <link href="/custom.css" rel="stylesheet">  
+  
+    <style>  
+  
+        .photo-frame {  
+            width: 200px;  
+            height: 250px;  
+            border: 5px solid white;  
+            background-color: #f8f9fa;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            overflow: hidden;  
+            margin: 0 auto 20px;  
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);                                                                  
+            position: relative;  
+            z-index: 2;  
+        }  
+        .photo-frame img {  
+            width: 100%;  
+            height: 100%;                                                                                           
+            object-fit: cover;  
+        }  
+        .photo-frame i.fas.fa-image {  
+            font-size: 3em;  
+            color: #ccc;  
+        }  
+                                                                                                                
+        .happy-birthday-text {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 4em;  
+            color: #212529;  
+            text-align: center;  
+            margin-bottom: 5px;  
+            line-height: 0.9;  
+        }  
+        .to-you-text {  
+            font-family: 'Open Sans', sans-serif;  
+            font-size: 0.8em;  
+            color: #6c757d;  
+            text-align: center;  
+            margin-bottom: 20px;  
+        }  
+    </style>  
+  
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans&display=swap" rel="stylesheet">  
+</head>
+<body>
+<div class="container-fluid wish-page-bg">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+            <%
+                let themeClass = 'theme-' + (wish.theme || 'pink-default');
+            %>
+
+            <div class="<%= themeClass %> wish-card-custom">
+
+                <div class="wish-card-top-half d-flex flex-column justify-content-start align-items-center p-4">
+                    <div class="decoration top-left-flower"></div>
+                    <div class="decoration top-right-flower"></div>
+
+                    <h1 class="happy-birthday-text"><i class="fa-solid fa-cake-candles"></i> Happy Birthday</h1>
+                    <p class="to-you-text">- To You -</p>
+
+                    <div class="photo-frame mb-3">
+                        <% if (wish.photo) { %>
+                            <img src="<%= wish.photo %>" alt="Foto <%= wish.recipient %>">
+                        <% } else { %>
+                            <i class="fas fa-image"></i>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="wish-card-bottom-half text-center p-4">
+
+                    <div class="decoration bottom-left-leaf"></div>
+                    <div class="decoration bottom-right-flower-outline"></div>
+                    <div class="decoration bottom-center-flowers"></div>
+
+                    <h2 class="h4 mt-3 mb-2">Untuk <%= wish.recipient %></h2>
+                    <p class="text-muted small">Dari: <%= wish.sender %></p>
+
+                    <p class="mt-2" id="birthday-info"></p>
+
+                    <div class="p-3 mb-4 rounded wish-message-custom">
+                        <p class="lead"><%= wish.message %></p>
+                    </div>
+                    <p class="thank-you-message">Have a funtastic birthday,<br>to the most kindest one!</p>
+
+                    <div class="text-center mt-3 d-flex justify-content-center gap-2" id="control-buttons">
+                        <button id="shareButton" class="btn btn-primary btn-sm">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+
+                        <button id="downloadButton" class="btn btn-success btn-sm">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+
+                        <a href="/" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Buat Kartu Lain
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dom-to-image@2.6.0/dist/dom-to-image.min.js"></script>
+
+<script>  
+    document.addEventListener('DOMContentLoaded', () => {  
+        
+        // --- 1. FUNGSI PENGHITUNGAN TANGGAL ULANG TAHUN (Perbaikan) ---
+        const dobString = "<%= wish.dob %>";
+        const infoElement = document.getElementById('birthday-info');
+
+        if (!dobString || dobString === 'null' || dobString.trim() === '') {
+            infoElement.innerHTML = 'Tanggal lahir tidak diketahui.';
+        } else {
+            const birthday = new Date(dobString);
+            if (!isNaN(birthday.getTime())) {
+                
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = birthday.toLocaleDateString('id-ID', options);
+
+                let nextBirthday = new Date(today.getFullYear(), birthday.getMonth(), birthday.getDate());
+                nextBirthday.setHours(0, 0, 0, 0); 
+
+                if (nextBirthday < today) {
+                    nextBirthday.setFullYear(today.getFullYear() + 1);
+                }
+                                                                                                                                                                               const oneDay = 1000 * 60 * 60 * 24;
+                const timeDifference = nextBirthday.getTime() - today.getTime();
+                
+                const daysLeft = Math.floor(timeDifference / oneDay);
+                let message;
+
+                if (daysLeft <= 0) {
+                    message = `<span class="text-danger fw-bold">🎉 HARI INI ULANG TAHUNNYA!</span>`;
+                } else {
+                    message = `Ulang Tahun: ${formattedDate} (Sisa ${daysLeft} hari)`;
+                }
+                infoElement.innerHTML = message;
+            } else {
+                infoElement.innerHTML = 'Tanggal lahir tidak valid.';
+            }
+        }
+
+
+        // --- 2. FUNGSI SHARE (Web Share API) ---
+        const shareButton = document.getElementById('shareButton');
+        shareButton.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Ucapan Ulang Tahun untuk <%= wish.recipient %>',
+                    text: 'Lihat kartu ucapan ulang tahun yang indah ini dari <%= wish.sender %>!',
+                    url: window.location.href // Berbagi URL kartu saat ini
+                }).catch((error) => console.log('Error sharing:', error));
+            } else {
+                alert('Web Share API tidak didukung di browser Anda. Silakan salin URL secara manual.');
+            }
+        });
+
+// --- 3. FUNGSI DOWNLOAD (Menggunakan dom-to-image) ---
+	const downloadButton = document.getElementById('downloadButton');
+	downloadButton.addEventListener('click', () => {
+	    const cardElement = document.querySelector('.wish-card-custom');
+	    const buttonsContainer = document.getElementById('control-buttons');
+	    const cardClassList = cardElement.classList;
+
+	    if (buttonsContainer) buttonsContainer.style.display = 'none';
+	    cardClassList.add('no-animation'); 
+
+	    domtoimage.toPng(cardElement, {
+	        quality: 1.0, // Kualitas gambar (1.0 = terbaik)
+	        filter: (node) => { 
+	            return (node.id !== 'control-buttons');
+	        }
+	    })
+	    .then(function (dataUrl) {
+	        const link = document.createElement('a');
+	        link.download = 'Kartu_Ultah_<%= wish.recipient %>.png'; 
+	        link.href = dataUrl;
+	        
+	        document.body.appendChild(link);
+	        link.click();
+	        document.body.removeChild(link);
+	        
+	        if (buttonsContainer) buttonsContainer.style.display = 'flex';
+	        cardClassList.remove('no-animation');
+	    })
+	    .catch(function (error) {
+	        console.error('oops, something went wrong!', error);
+	        alert('Gagal mengunduh kartu. Cek konsol atau coba ganti library.');
+	        
+	        if (buttonsContainer) buttonsContainer.style.display = 'flex';
+	        cardClassList.remove('no-animation');
+	    });
+	});
+
+    });
+</script>  
+
+
+</body>  
+</html>

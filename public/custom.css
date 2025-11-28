@@ -1,0 +1,290 @@
+/* --- GENERAL & UTILITIES --- */
+body {
+    font-family: 'Open Sans', sans-serif; /* Menggunakan font dari Google Fonts */
+    background-color: #f8f9fa;
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.mobile-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.main-content-row {
+    flex-grow: 1;
+}
+
+.sidebar {
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+    color: #d63384;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-menu a:hover {
+    background-color: #f0f0f0;
+}
+
+.sidebar-menu a.active {
+    background-color: #d63384;
+    color: #ffffff;
+}
+
+.content-area {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #f0f2f5;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.btn-submit {
+    background-color: #d63384;
+    color: white;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #b82a6e;
+}
+
+/* --- ANIMASI --- */
+@keyframes fadeInZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* --- TAMPILAN KARTU UCAPAN (WISH.EJS) --- */
+
+.wish-page-bg {
+    background-color: #e2eaf0; 
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wish-card-custom {
+    position: relative;
+    width: clamp(450px, 35vw, 710px); 
+    height: clamp(780px, 70vh, 910px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    animation: fadeInZoom 1s ease-out forwards;
+}
+
+.wish-card-top-half {
+    background-color: #a2d2ff; 
+    padding: 30px 15px 0; 
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 1;
+    min-height: 350px;
+}
+
+.wish-card-bottom-half {
+    flex: 1; /* Ambil setengah tinggi */
+    background-color: #fcf6bd; /* Warna default */
+    padding: 20px 25px;
+    position: relative;
+    z-index: 1;                                                                   display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Untuk menempatkan tombol di bawah */
+}                                
+
+.happy-birthday-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em; /* Ukuran lebih besar */
+    color: #334d5c; /* Warna teks yang kontras */
+    margin-top: 20px;
+    margin-bottom: 0;
+    line-height: 0.9;
+    position: relative;
+    z-index: 2;
+}
+.to-you-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.9em;
+    color: #6a828e;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Update .photo-frame untuk layout horizontal */
+.photo-frame {
+    width: 120px;                                                                 
+    height: 180px;
+    border: 4px solid white;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: cennter;
+    justify-content: center;
+    overflow: hidden;
+    margin-right: 0; 
+    margin-bottom: 0; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);                                   
+    border-radius: 8px;
+    flex-shrink: 0; 
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame i.fas.fa-image {
+    font-size: 2.5em;
+    color: #ced4da;
+}
+
+.wish-message-custom {
+    border: 1px dashed #cccccc !important; /* Border putus-putus */
+    background-color: rgba(255,255,255,0.8);
+    font-family: 'Dancing Script',curisve;
+    padding: 15px;
+    border-radius: 8px;
+    font-style: italic;
+    color: #495057;
+    margin-bottom: 25px !important;
+    min-height: 90px;
+    flex-grow: 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.wish-message-custom p {
+    margin: 0;
+    font-size: 1.1em;
+    word-wrap brea-word;
+    overflow-wrap: break-word;
+}
+
+.thank-you-message {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+/* --- DEKORASI (menggunakan pseudo-elements atau background images) --- */
+.decoration {
+    position: absolute;
+    z-index: 0; 
+    opacity: 0.6;
+}
+
+/* Contoh dekorasi bunga (anda bisa ganti dengan gambar SVG/PNG) */
+.top-left-flower {
+    top: 20px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23f8f0dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-flower"><path d="M12 2A10 10 0 0 1 22 12A10 10 0 0 1 12 22A10 10 0 0 1 2 12A10 10 0 0 1 12 2Z"/><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14 -14.14"/></svg>') no-repeat center center / contain;
+    transform: rotate(-20deg);
+}
+
+.top-right-flower {
+    top: 50px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23f8f0dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-feather"><path d="M20.24 12.24L12 2l-8.24 10.24L12 22z"/><path d="M15 7L9 13"/></svg>') no-repeat center center / contain;
+    transform: rotate(30deg);
+}
+
+.bottom-left-leaf {
+    bottom: 20px;
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23d0d6d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-leaf"><path d="M18.8 1.2c-.3-.2-.7-.2-1 0L3 12l6 6 12-8.8c.3-.2.3-.7 0-1L18.8 1.2zM2 22L12 12"/></svg>') no-repeat center center / contain;
+    transform: rotate(-10deg);
+}
+
+.bottom-right-flower-outline {
+    bottom: 50px;
+    right: 25px;
+    width: 90px;
+    height: 90px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23d0d6d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-
+}
+
+.no-overflow-height {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.app-footer {
+    font-size: 0.8rem;
+    color: #6c757d;
+    padding: 2px 0;
+}
+
+
+@media (max-width: 575.98px) {
+    .sidebar {
+        border-right: none; 
+        width: 100%;
+        flex-basis: auto !important; 
+    }
+    .sidebar h2 {
+        display: none; 
+    }
+}
+
+@media (max-width: 768px) {
+    .photo-frame {
+        width: 150px;
+        height: 180px;
+    }
+}
